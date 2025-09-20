@@ -1,0 +1,255 @@
+{
+  "name": "appmagic-flutter-actions",
+  "displayName": "Aapmagic Flutter Actions",
+  "description": "Orchestrate Flutter CI/CD workflows with GitHub Actions, secrets management, and custom runners",
+  "version": "0.1.0",
+  "publisher": "appmagic",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Extension Packs"
+  ],
+  "keywords": [
+    "flutter",
+    "github actions",
+    "ci/cd",
+    "mobile",
+    "deployment"
+  ],
+  "activationEvents": [
+    "workspaceContains:pubspec.yaml",
+    "onCommand:appmagic.initProject",
+    "onCommand:appmagic.configureWorkflow"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "appmagic.initProject",
+        "title": "Initialize Aapmagic Project",
+        "category": "Aapmagic"
+      },
+      {
+        "command": "appmagic.configureWorkflow",
+        "title": "Configure Workflow",
+        "category": "Aapmagic"
+      },
+      {
+        "command": "appmagic.manageSecrets",
+        "title": "Manage Secrets",
+        "category": "Aapmagic"
+      },
+      {
+        "command": "appmagic.manageRunners",
+        "title": "Manage Runners",
+        "category": "Aapmagic"
+      },
+      {
+        "command": "appmagic.triggerBuild",
+        "title": "Trigger Build",
+        "category": "Aapmagic"
+      },
+      {
+        "command": "appmagic.viewBuilds",
+        "title": "View Build History",
+        "category": "Aapmagic"
+      },
+      {
+        "command": "appmagic.refreshBuilds",
+        "title": "Refresh Builds",
+        "category": "Aapmagic"
+      },
+      {
+        "command": "appmagic.filterBuilds",
+        "title": "Filter Builds",
+        "category": "Aapmagic"
+      },
+      {
+        "command": "appmagic.triggerBuild.icon",
+        "title": "$(rocket)",
+        "category": "Aapmagic",
+        "icon": "$(rocket)"
+      },
+      {
+        "command": "appmagic.refreshBuilds.icon",
+        "title": "$(refresh)",
+        "category": "Aapmagic",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "appmagic.filterBuilds.icon",
+        "title": "$(filter)",
+        "category": "Aapmagic",
+        "icon": "$(filter)"
+      },
+      {
+        "command": "appmagic.downloadBuildArtifact",
+        "title": "Download Build Artifact",
+        "category": "Aapmagic"
+      },
+      {
+        "command": "appmagic.deployWorkflow",
+        "title": "Deploy Workflow",
+        "category": "Aapmagic"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "appmagic",
+          "title": "Aapmagic",
+          "icon": "$(rocket)"
+        }
+      ]
+    },
+    "views": {
+      "appmagic": [
+        {
+          "id": "appmagic.workflows",
+          "name": "Workflows",
+          "when": "appmagic.isFlutterProject"
+        },
+        {
+          "id": "appmagic.builds",
+          "name": "Recent Builds",
+          "when": "appmagic.isFlutterProject"
+        },
+        {
+          "id": "appmagic.secrets",
+          "name": "Secrets",
+          "when": "appmagic.isFlutterProject"
+        },
+        {
+          "id": "appmagic.runners",
+          "name": "Runners",
+          "when": "appmagic.isFlutterProject"
+        }
+      ]
+    },
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "appmagic.initProject",
+          "when": "workspaceFolder"
+        },
+        {
+          "command": "appmagic.configureWorkflow",
+          "when": "appmagic.isFlutterProject"
+        },
+        {
+          "command": "appmagic.triggerBuild.icon",
+          "when": "appmagic.never"
+        },
+        {
+          "command": "appmagic.refreshBuilds.icon",
+          "when": "appmagic.never"
+        },
+        {
+          "command": "appmagic.filterBuilds.icon",
+          "when": "appmagic.never"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "appmagic.configureWorkflow",
+          "when": "view == appmagic.workflows",
+          "group": "navigation"
+        },
+        {
+          "command": "appmagic.triggerBuild.icon",
+          "when": "view == appmagic.builds",
+          "group": "navigation@0",
+          "tooltip": "Trigger Build"
+        },
+        {
+          "command": "appmagic.refreshBuilds.icon",
+          "when": "view == appmagic.builds",
+          "group": "navigation@1",
+          "tooltip": "Refresh Builds"
+        },
+        {
+          "command": "appmagic.filterBuilds.icon",
+          "when": "view == appmagic.builds",
+          "group": "navigation@2",
+          "tooltip": "Filter Builds"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "appmagic.downloadBuildArtifact",
+          "when": "viewItem == appmagic.buildArtifact",
+          "group": "inline"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Aapmagic",
+      "properties": {
+        "appmagic.githubToken": {
+          "type": "string",
+          "description": "GitHub Personal Access Token for API access",
+          "scope": "application"
+        },
+        "appmagic.defaultBranch": {
+          "type": "string",
+          "default": "main",
+          "description": "Default branch for workflows"
+        },
+        "appmagic.workflowPath": {
+          "type": "string",
+          "default": ".github/workflows",
+          "description": "Path to store workflow files"
+        },
+        "appmagic.autoSync": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically sync with GitHub on changes"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile && npm run build-webview",
+    "compile": "tsc -p ./",
+    "build-webview": "vite build --config vite.webview.config.ts",
+    "watch": "tsc -watch -p ./",
+    "watch-webview": "vite build --config vite.webview.config.ts --watch",
+    "dev-webview": "vite dev --config vite.webview.config.ts",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext .ts,.tsx",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/node": "18.x",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.13.1",
+    "@typescript-eslint/parser": "^6.13.1",
+    "@vitejs/plugin-react": "^5.0.3",
+    "@vscode/test-cli": "^0.0.4",
+    "@vscode/test-electron": "^2.3.8",
+    "eslint": "^8.54.0",
+    "typescript": "^5.3.2",
+    "vite": "^7.1.6"
+  },
+  "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@hookform/resolvers": "^5.2.2",
+    "@mui/icons-material": "^7.3.2",
+    "@mui/material": "^7.3.2",
+    "@octokit/auth-token": "^4.0.0",
+    "@octokit/rest": "^20.0.2",
+    "@tanstack/react-query": "^5.89.0",
+    "axios": "^1.6.2",
+    "libsodium-wrappers": "^0.7.13",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "react-hook-form": "^7.62.0",
+    "yaml": "^2.3.4",
+    "zod": "^3.23.8"
+  }
+}

@@ -1,0 +1,5 @@
+﻿**/*.ts
+**/*.ts.map
+node_modules/**
+.git/**
+.vscode/**

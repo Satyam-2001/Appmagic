@@ -1,0 +1,36 @@
+﻿{
+    "compilerOptions":  {
+                            "target":  "es2020",
+                            "module":  "Node16",
+                            "lib":  [
+                                        "es2020",
+                                        "dom",
+                                        "dom.iterable"
+                                    ],
+                            "outDir":  "out",
+                            "rootDir":  "src",
+                            "strict":  true,
+                            "esModuleInterop":  true,
+                            "skipLibCheck":  true,
+                            "sourceMap":  true,
+                            "resolveJsonModule":  true,
+                            "jsx":  "react-jsx",
+                            "allowSyntheticDefaultImports":  true,
+                            "moduleResolution":  "node16",
+                            "declaration":  true,
+                            "declarationMap":  true,
+                            "baseUrl":  ".",
+                            "paths":  {
+                                          "@webview/*":  [
+                                                             "src/webview/*"
+                                                         ]
+                                      }
+                        },
+    "include":  [
+                    "src"
+                ],
+    "exclude":  [
+                    "node_modules",
+                    ".vscode-test"
+                ]
+}
